@@ -51,7 +51,7 @@ struct LogIn: View {
                     SecureField("Senha", text: $senha)
                 }
                 .padding()
-                .frame(width: 300, height: 50)
+                .frame(width: 400, height: 50)
                 .cornerRadius(30)
                 .overlay(
                     RoundedRectangle(cornerRadius: 30)

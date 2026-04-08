@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct ContentView: View {
+struct Splash: View {
     var body: some View {
         VStack {
             Image(systemName: "globe")

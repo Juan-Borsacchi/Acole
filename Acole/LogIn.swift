@@ -17,7 +17,7 @@ struct LogIn: View {
                 .resizable()
                 .frame(width: 330/2, height: 293/2)
                 .foregroundColor(Color(red: 0.99, green: 0.95, blue: 0.87))
-                .padding(.top, -325)
+                .padding(.top, -326)
             VStack {
                 Text("Bem-vindo(a)!")
                     .font(Font.custom("Inter", size: 36).weight(.bold))

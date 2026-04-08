@@ -9,16 +9,14 @@ import SwiftUI
 
 struct Splash: View {
     var body: some View {
-        VStack {
+        VStack (alignment: .center){
             Image(systemName: "globe")
                 .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
         }
         .padding()
     }
 }
 
 #Preview {
-    ContentView()
+    Splash()
 }

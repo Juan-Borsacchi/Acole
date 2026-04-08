@@ -49,6 +49,15 @@ struct LogIn: View {
                     
                     SecureField("Senha", text: $senha)
                 }
+                .padding()
+                .frame(width: 300, height: 50)
+                .cornerRadius(30)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 30)
+                        .stroke(Color(red: 0.36, green: 0.2, blue: 0.14), lineWidth: 1)
+                )
+                .padding(.top, 40)
+                
                 
                     //Caixas de texto Senha
                         .padding(20)

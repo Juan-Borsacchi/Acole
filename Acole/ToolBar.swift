@@ -10,20 +10,19 @@ import SwiftUI
 struct ToolBar: View {
     
     @State private var selectedTab = 0
-    
+    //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
     var body: some View {
         TabView(selection: $selectedTab) {
-                LogIn()
+                Reserve()
                     .tabItem {
-                        Image(systemName: selectedTab == 0 ? "suitcase.fill" : "suitcase")
-                            .environment(\.symbolVariants, .none)
+                        Image(systemName: selectedTab == 0 ? "suitcase.fill" : "suitcase")               .environment(\.symbolVariants, .none)
                         Text("Reserve")
                         
                         
                     }
                     .tag(0)
                 
-                Splash()
+                myRoom()
                     .tabItem {
                         Image(systemName: selectedTab == 1 ? "lamp.floor.fill" : "lamp.floor")
                             .environment(\.symbolVariants, .none)
@@ -31,7 +30,7 @@ struct ToolBar: View {
                     }
                     .tag(1)
                 
-                Splash()
+                hotel()
                     .tabItem {
                         Image(systemName: selectedTab == 2 ? "building.2.fill" : "building.2")
                             .environment(\.symbolVariants, .none)
@@ -41,7 +40,7 @@ struct ToolBar: View {
                     .tag(2)
                     
         }
-        .accentColor(.red)
+        .accentColor(.corMarromPrincipal)
     }
 }
 

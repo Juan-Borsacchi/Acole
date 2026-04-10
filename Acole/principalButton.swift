@@ -1,13 +1,6 @@
-//
-//  Button.swift
-//  Acole
-//
-//  Created by MARIA CLARA FERNANDES BESSA on 09/04/26.
-//
-
 import SwiftUI
 
-struct principalButton: View {
+struct principalButton<Destino: View>: View {
     
     var buttonText: String
     var radius: CGFloat = 0
@@ -16,20 +9,25 @@ struct principalButton: View {
     var widthFrame: CGFloat = 0
     var heightFrame: CGFloat = 0
     
+    @State private var irParaTela = false
+    
+    var tela: Destino
+    
     var body: some View {
-        
-        Button(buttonText, action: {
-            print("Clicado")
-        })
-        .frame(width: widthFrame, height: heightFrame)
-        .foregroundColor(colorTextButton)
-        .background(colorButton)
-        .cornerRadius(radius)
-        .bold(true)
-        
+        Button(action: {
+            irParaTela = true
+        }) {
+            Text(buttonText)
+                .font(.system(size: 18, weight: .bold)) // Peso da fonte aqui
+                .frame(width: widthFrame, height: heightFrame)
+                .foregroundColor(colorTextButton)
+                .background(colorButton)
+                .cornerRadius(radius)
+
+        }
+        // Quando irParaTela for true, ele abre a variável 'tela'
+        .navigationDestination(isPresented: $irParaTela) {
+            tela
         }
     }
-
-#Preview {
-    principalButton(buttonText: "Iniciar", radius: 30.0, colorTextButton: .colorBackground, colorButton: .colorPrincipalTurquoise, widthFrame: 300.0, heightFrame: 50.0)
 }

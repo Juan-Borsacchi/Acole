@@ -14,6 +14,8 @@ struct LogIn: View {
     
     var body: some View {
         ZStack {
+            Color.colorPrincipalBrown.ignoresSafeArea()
+            
             Image("Logo")
                 .resizable()
                 .scaledToFit()
@@ -26,9 +28,8 @@ struct LogIn: View {
                     .multilineTextAlignment(.center)
                     .foregroundColor(.colorContrastBrown)
                     .padding(.top, 90)
-                VStack{
-                  
-                    
+                
+                VStack {
                     HStack {
                         ItemTextBox(texto: TextBoxObject.textBoxPadrão[0])
                     }
@@ -77,9 +78,6 @@ struct LogIn: View {
         
         //Fundo mais de trás
         .padding(.horizontal, 30)
-        .background(.colorPrincipalBrown)
-        
-        
     }
     
 }

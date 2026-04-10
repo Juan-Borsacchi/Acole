@@ -40,7 +40,7 @@ struct ToolBar: View {
                     .tag(2)
                     
         }
-        .accentColor(.corMarromPrincipal)
+        .accentColor(.colorPrincipalBrown)
     }
 }
 

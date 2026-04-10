@@ -7,7 +7,7 @@ struct Service: View {
     var body: some View {
         HStack(spacing: 12) {
             Image(systemName: "dumbbell")
-                .foregroundColor(.corMarromPrincipal) // Supondo que queira usar sua cor
+                .foregroundColor(.colorPrincipalBrown) // Supondo que queira usar sua cor
             
             Rectangle()
                 .frame(width: 0.5)
@@ -41,7 +41,7 @@ struct Service: View {
         .frame(height: 85)
         .overlay(
             RoundedRectangle(cornerRadius: 16)
-                .stroke(Color.corMarromPrincipal, lineWidth: 1)
+                .stroke(Color.colorPrincipalBrown, lineWidth: 1)
         )
         .padding(.horizontal)
     }

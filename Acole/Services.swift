@@ -8,12 +8,30 @@
 import SwiftUI
 
 struct Services: View {
+    @StateObject private var viewModel = serviceViewModel()
+    
     var body: some View {
-        Group {
-            Service(id: "1", selection: .constant("1"))
-            Service(id: "2", selection: .constant("2"))
+        
+        NavigationLink(destination: LogIn()) {
+            Text("Finalizar Compra")
+                .padding()
+                .background(Color(.systemBlue))
+                .foregroundColor(.white)
+                .cornerRadius(30)
         }
         
+        ScrollView {
+            VStack(spacing: 15) {
+                ForEach(viewModel.availableServices) { service in
+                    serviceItem(
+                        service: service,
+                        isSelected: viewModel.selectedIds.contains(service.id),
+                        onToggle: { viewModel.toggleSelection(id: service.id) }
+                    )
+                }
+            }
+            .padding()
+        }
     }
 }
 

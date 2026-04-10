@@ -14,7 +14,6 @@ struct Cadastro: View {
             
             VStack {
                 
-                    BackButton(colorTextButton: .colorContrastBrown)
         
                 Spacer()
                 
@@ -44,7 +43,7 @@ struct Cadastro: View {
                         ItemTextBox(texto: TextBoxObject.textBoxPadrão[5])
                     }
                   
-                    principalButton(buttonText: "Iniciar", radius: 30.0, colorTextButton: .colorBackground, colorButton: .colorPrincipalTurquoise, widthFrame: 300.0, heightFrame: 50.0)
+                    principalButton(buttonText: "Iniciar", radius: 30.0, colorTextButton: .colorBackground, colorButton: .colorPrincipalTurquoise, widthFrame: 300.0, heightFrame: 50.0, tela: LogIn())
                 }
                 
                 

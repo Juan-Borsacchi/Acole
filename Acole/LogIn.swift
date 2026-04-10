@@ -13,29 +13,9 @@ struct LogIn: View {
     var titleSize: CGFloat = 36
     
     var body: some View {
-<<<<<<< HEAD
-        ZStack {
-            Color.colorPrincipalBrown.ignoresSafeArea()
-            
-            Image("Logo")
-                .resizable()
-                .scaledToFit()
-                .frame(width: 330/2, height: 293/2)
-                .foregroundColor(.colorBackground)
-                .padding(.top, -326)
-            VStack {
-                Text("Bem-vindo(a)!")
-                    .font(.system(size: 36, weight: .bold))
-                    .multilineTextAlignment(.center)
-                    .foregroundColor(.colorContrastBrown)
-                    .padding(.top, 90)
-                
-                VStack {
-                    HStack {
-                        ItemTextBox(texto: TextBoxObject.textBoxPadrão[0])
-=======
         NavigationStack{
             ZStack {
+                Color.colorPrincipalBrown.ignoresSafeArea()
                 Image("Logo")
                     .resizable()
                     .scaledToFit()
@@ -63,9 +43,8 @@ struct LogIn: View {
                         
                         HStack{
                             Spacer()
-                            underlinedLink(buttonText: "Esqueci a minha senha", colorTextButton: .colorPrincipalBrown)
+                            underlinedLink(buttonText: "Esqueci a minha senha", colorTextButton: .colorPrincipalBrown, tela: Cadastro())
                         }
->>>>>>> main
                     }
                     .padding(.horizontal, 68)
                     
@@ -79,7 +58,7 @@ struct LogIn: View {
                             .foregroundColor(.colorPrincipalBrown)
                             .font(.system(size: 14))
                         
-                        underlinedLink(buttonText: "Cadastre-se", colorTextButton: .colorPrincipalBrown)
+                        underlinedLink(buttonText: "Cadastre-se", colorTextButton: .colorPrincipalBrown, tela: Cadastro())
                     }
                     
                     Spacer()
@@ -98,17 +77,11 @@ struct LogIn: View {
                 
             }
             
+            
             //Fundo mais de trás
             .padding(.horizontal, 30)
-            .background(.colorPrincipalBrown)
             
         }
-<<<<<<< HEAD
-        
-        //Fundo mais de trás
-        .padding(.horizontal, 30)
-=======
->>>>>>> main
     }
     
 }

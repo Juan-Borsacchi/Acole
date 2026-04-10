@@ -13,6 +13,27 @@ struct LogIn: View {
     var titleSize: CGFloat = 36
     
     var body: some View {
+<<<<<<< HEAD
+        ZStack {
+            Color.colorPrincipalBrown.ignoresSafeArea()
+            
+            Image("Logo")
+                .resizable()
+                .scaledToFit()
+                .frame(width: 330/2, height: 293/2)
+                .foregroundColor(.colorBackground)
+                .padding(.top, -326)
+            VStack {
+                Text("Bem-vindo(a)!")
+                    .font(.system(size: 36, weight: .bold))
+                    .multilineTextAlignment(.center)
+                    .foregroundColor(.colorContrastBrown)
+                    .padding(.top, 90)
+                
+                VStack {
+                    HStack {
+                        ItemTextBox(texto: TextBoxObject.textBoxPadrão[0])
+=======
         NavigationStack{
             ZStack {
                 Image("Logo")
@@ -44,6 +65,7 @@ struct LogIn: View {
                             Spacer()
                             underlinedLink(buttonText: "Esqueci a minha senha", colorTextButton: .colorPrincipalBrown)
                         }
+>>>>>>> main
                     }
                     .padding(.horizontal, 68)
                     
@@ -81,6 +103,12 @@ struct LogIn: View {
             .background(.colorPrincipalBrown)
             
         }
+<<<<<<< HEAD
+        
+        //Fundo mais de trás
+        .padding(.horizontal, 30)
+=======
+>>>>>>> main
     }
     
 }

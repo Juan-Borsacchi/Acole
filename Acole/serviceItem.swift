@@ -17,13 +17,16 @@ struct serviceItem: View {
                 Rectangle()
                     .frame(width: 0.5)
                     .foregroundColor(.gray.opacity(0.3))
-                    .padding(.vertical, 8)
+                    .padding(.vertical, 0.01)
                 
                 VStack(alignment: .leading, spacing: 2) {
                     HStack {
                         Text(service.title).bold()
-                        Spacer()
-                        Text("R$ \(service.price)")
+                            .font(.system(size: 14, weight: .bold))
+                            .foregroundColor(.colorContrastBrown)
+                        Text("R$ \(service.price, specifier: "%.2f")")
+                            .font(.system(size: 12, weight: .bold))
+                            .foregroundColor(.colorPrincipalTurquoise)
                     }
                     Text(service.description)
                         .font(.custom("Inter", size: 12))
@@ -34,15 +37,13 @@ struct serviceItem: View {
                 
                 // Indicador de rádio lateral
                 Image(systemName: isSelected ? "largecircle.fill.circle" : "circle")
-                    .foregroundColor(isSelected ? .colorContrastBrown : .gray)
+                    .foregroundColor(isSelected ? .colorContrastBrown : .colorPrincipalBrown)
+                    .imageScale(.large)
             }
+            .frame(height: 50)
             .padding()
             .background(Color.white)
-            .cornerRadius(12)
-            .overlay(
-                RoundedRectangle(cornerRadius: 12)
-                    .stroke(isSelected ? Color.colorContrastBrown : Color.gray.opacity(0.2), lineWidth: 1)
-            )
+            .cornerRadius(16)
         }
         .buttonStyle(.plain)
     }

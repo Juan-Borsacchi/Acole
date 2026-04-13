@@ -41,6 +41,10 @@ struct ToolBar: View {
                     
         }
         .accentColor(.colorPrincipalBrown)
+        .toolbarBackground(.hidden, for: .navigationBar)
+        .ignoresSafeArea(.container, edges: .top)
+        .navigationBarBackButtonHidden(true)
+        //Dois comandos para que o botão não desca o conteúdo
     }
 }
 

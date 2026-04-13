@@ -30,7 +30,7 @@ struct Services: View {
                                     )
                                 }
                             }
-                            principalButton(buttonText: "Entrar", radius: 30, colorTextButton: .colorBackground, colorButton: .colorPrincipalTurquoise, widthFrame: 300, heightFrame: 50, tela: Services())
+                            principalButton(showIcon: false, icon: "", buttonText: "Entrar", radius: 30, colorTextButton: .colorBackground, colorButton: .colorPrincipalTurquoise, widthFrame: 300, heightFrame: 50, tela: Services())
                             }
                             
 

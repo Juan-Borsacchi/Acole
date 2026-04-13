@@ -4,7 +4,7 @@ import Foundation
 struct serviceModel: Identifiable {
     let id: String
     let title: String
-    let price: String
+    let price: Float
     let description: String
     let icon: String // Nome do SF Symbol
 }

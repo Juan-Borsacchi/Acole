@@ -9,35 +9,42 @@ import SwiftUI
 
 struct Services: View {
     @StateObject private var viewModel = serviceViewModel()
-    @State private var progress = 0.33
     
     var body: some View {
-            NavigationStack{
-                ZStack{
-                    Color.colorBackground.ignoresSafeArea()
-                    VStack{
-                        ProgressView(value: progress)
-                            .padding(.vertical)
-                            .tint(.colorPrincipalTurquoise)
-                            .scaleEffect(y: 2, anchor: .center)
-                        ScrollView {
-                            VStack(spacing: 15) {
-                                ForEach(viewModel.availableServices) { service in
-                                    serviceItem(
-                                        service: service,
-                                        isSelected: viewModel.selectedIds.contains(service.id),
-                                        onToggle: { viewModel.toggleSelection(id: service.id) }
-                                    )
-                                }
+        NavigationStack{
+            ZStack{
+                Color.colorBackground.ignoresSafeArea()
+                VStack(alignment: .leading){
+                    ProgressBar()
+                    Text("Serviços")
+                        .font(.system(size: 28, weight: .bold))
+                        .foregroundStyle(.colorPrincipalTurquoise)
+                    ScrollView {
+                        VStack(spacing: 10) {
+                            ForEach(viewModel.availableServices) { service in
+                                serviceItem(
+                                    service: service,
+                                    isSelected: viewModel.selectedIds.contains(service.id),
+                                    onToggle: { viewModel.toggleSelection(id: service.id) }
+                                )
                             }
-                            principalButton(showIcon: false, icon: "", buttonText: "Entrar", radius: 30, colorTextButton: .colorBackground, colorButton: .colorPrincipalTurquoise, widthFrame: 300, heightFrame: 50, tela: Services())
-                            }
-                            
-
+                            Text("Os serviços adicionais selecionados serão cobrados por dia. Podem ser alterados em “Meu Quarto”.")
+                                .font(.system(size: 12, weight: .regular))
+                                .foregroundStyle(.alertText)
+                                .padding(.leading, 0)
+                        }
                     }
-                    .padding()
+
+                    HStack {
+                        Spacer()
+                        priceButton(text: "Serviços", price: viewModel.totalPrice, buttonText: "Confirmar Serviços", radius: 30, colorTextButton: .colorBackground, colorButton: .colorPrincipalTurquoise, widthFrame: 300, heightFrame: 50, tela: Services())
+                        Spacer()
+                    }
+                    
                 }
+                .padding()
             }
+        }
     }
 }
 

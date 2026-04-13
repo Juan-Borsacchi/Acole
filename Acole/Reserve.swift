@@ -12,9 +12,18 @@ struct Reserve: View {
     
     var body: some View {
         NavigationStack{
-            Text("Reserve")
-            principalButton(showIcon: false, icon: "", buttonText: "Entrar", radius: 30, colorTextButton: .colorBackground, colorButton: .colorPrincipalTurquoise, widthFrame: 300, heightFrame: 50, tela: Services())
+            ZStack{
+                Color.colorBackground.ignoresSafeArea()
+                VStack(alignment: .leading){
+                    ComponenteReserva()
+                    Text("Inicie a sua reserva")
+                        .font(.system(size: 28, weight: .bold))
+                        .foregroundStyle(.colorContrastBrown)
+                    
+                }
+            }
         }
+        .navigationBarBackButtonHidden(true)
     }
 }
 

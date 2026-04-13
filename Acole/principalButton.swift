@@ -2,6 +2,8 @@ import SwiftUI
 
 struct principalButton<Destino: View>: View {
     
+    var showIcon: Bool = false
+    var icon: String
     var buttonText: String
     var radius: CGFloat = 0
     var colorTextButton: Color
@@ -17,12 +19,21 @@ struct principalButton<Destino: View>: View {
         Button(action: {
             irParaTela = true
         }) {
-            Text(buttonText)
-                .font(.system(size: 18, weight: .bold)) // Peso da fonte aqui
-                .frame(width: widthFrame, height: heightFrame)
-                .foregroundColor(colorTextButton)
-                .background(colorButton)
-                .cornerRadius(radius)
+            HStack {
+                if showIcon {
+                    Image(systemName: icon)
+                        .resizable()
+                        .frame(width: 21, height:23)
+                        .padding(.trailing, 10)
+                        .padding(.bottom, 3)
+                }
+                Text(buttonText)
+                    .font(.system(size: 18, weight: .bold)) // Peso da fonte aqui
+            }
+            .frame(width: widthFrame, height: heightFrame)
+            .foregroundColor(colorTextButton)
+            .background(colorButton)
+            .cornerRadius(radius)
 
         }
         // Quando irParaTela for true, ele abre a variável 'tela'
@@ -30,4 +41,7 @@ struct principalButton<Destino: View>: View {
             tela
         }
     }
+}
+#Preview {
+    principalButton(showIcon: true, icon: "apple.logo", buttonText: "Entrar", radius: 30, colorTextButton: .colorBackground, colorButton: .colorPrincipalTurquoise, widthFrame: 300, heightFrame: 50, tela: Reserve())
 }

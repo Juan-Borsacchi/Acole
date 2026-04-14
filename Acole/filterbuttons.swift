@@ -1,11 +1,19 @@
 import SwiftUI
 
+struct Regiao: Identifiable {
+    let id = UUID()
+    let nome: String
+    let cidade: String
+    let nomeImagem: String
+}
+
 enum AbaReserva {
     case inativo, periodo, hospedes, destino
 }
 
-struct ComponenteReserva: View {
+struct filterButtons: View {
     @State private var abaAtiva: AbaReserva = .inativo
+    @State private var destinoSelecionado: String = ""
     
     private var cantos: (se: CGFloat, sd: CGFloat, ie: CGFloat, id: CGFloat) {
         switch abaAtiva {
@@ -31,6 +39,7 @@ struct ComponenteReserva: View {
                     
                     BotaoAba(titulo: "Destino", tipo: .destino, abaAtiva: abaAtiva) { alternarAba(.destino) }
                 }
+                .frame(height: 60)
                 .background(Color.header)
                 .clipShape(.rect(
                     topLeadingRadius: cantos.se,
@@ -45,15 +54,14 @@ struct ComponenteReserva: View {
                         switch abaAtiva {
                         case .periodo: ConteudoPeriodo()
                         case .hospedes: ConteudoHospedes()
-                        case .destino: ConteudoDestino()
+                        case .destino: ConteudoDestino(destinoSelecionado: $destinoSelecionado, abaAtiva: $abaAtiva)
                         default: EmptyView()
                         }
                     }
                     .frame(maxWidth: .infinity)
-                    .background(Color.header)
+                    .background(abaAtiva != .inativo ? Color.color : Color.color)
                     .clipShape(.rect(bottomLeadingRadius: 22, bottomTrailingRadius: 22))
-                    // Sombra para dar profundidade e destacar que está por cima
-                    .shadow(color: .black.opacity(0.2), radius: 10, x: 0, y: 10)
+                    .shadow(color: .black.opacity(0.2), radius: 2, x: 0, y: 5)
                     .transition(.asymmetric(
                         insertion: .opacity.combined(with: .move(edge: .top)),
                         removal: .opacity
@@ -61,19 +69,18 @@ struct ComponenteReserva: View {
                 }
             }
             .padding(.horizontal)
-            // Fixamos a largura mas não a altura, para ele flutuar
         }
-        // Isso impede que o componente ocupe a tela toda e empurre outros elementos
-        .frame(height: 60, alignment: .top)
-        .zIndex(10) // Garante que fique na frente de outros elementos no ZStack pai
+        //.frame(height: 60, alignment: .top)
+        //.frame(height: 60, alignment: .top)
+        .zIndex(10)
         .animation(.spring(response: 0.4, dampingFraction: 0.8), value: abaAtiva)
     }
     
     private var divisor: some View {
         Rectangle()
-            .frame(width: 0.5, height: 30)
-            .opacity(abaAtiva == .inativo ? 0.25 : 0) // Esconde o divisor quando expandido
-            .foregroundStyle(Color.white)
+            .frame(width: 0.5)
+            .opacity(abaAtiva == .inativo ? 0.25 : 0.25)
+            .foregroundStyle(Color.colorContrastBrown)
     }
     
     private func alternarAba(_ aba: AbaReserva) {
@@ -87,8 +94,8 @@ struct BotaoAba: View {
     let abaAtiva: AbaReserva
     let acao: () -> Void
     
-    private var estaAtiva: Bool { abaAtiva == tipo }
     private var menuAberto: Bool { abaAtiva != .inativo }
+    private var estaAtiva: Bool { abaAtiva == tipo }
     
     var body: some View {
         Button(action: acao) {
@@ -97,22 +104,241 @@ struct BotaoAba: View {
                 .foregroundColor(estaAtiva ? .colorContrastBrown : .white)
                 .frame(maxWidth: .infinity)
                 .frame(height: 60)
-                .background(menuAberto && !estaAtiva ? Color.colorContrastBrown : Color.clear)
+                // --- LOGICA CORRIGIDA AQUI ---
+                .background(
+                    estaAtiva ? Color.color : (menuAberto ? Color.offHeader : Color.clear)
+                )
         }
         .animation(.easeInOut(duration: 0.2), value: abaAtiva)
     }
 }
 
 // --- VIEWS DE CONTEÚDO ---
-struct ConteudoPeriodo: View { var body: some View { Text("Calendário").padding(40).foregroundColor(.white) } }
-struct ConteudoHospedes: View { var body: some View { Text("Hóspedes").padding(40).foregroundColor(.white) } }
-struct ConteudoDestino: View { var body: some View { Text("Destinos").padding(40).foregroundColor(.white) } }
+struct ConteudoPeriodo: View {
+    @State private var datasSelecionadas: Set<DateComponents> = []
+        let dateRange: PartialRangeFrom<Date> = Calendar.current.startOfDay(for: Date())...
 
+        var body: some View {
+            VStack {
+                MultiDatePicker(
+                    "Selecione o período",
+                    selection: $datasSelecionadas,
+                    in: dateRange
+                )
+                .datePickerStyle(.graphical)
+                .scaleEffect(0.85)
+                .frame(height: 275)
+                .padding()
+                .tint(.colorPrincipalTurquoise)
+                .onChange(of: datasSelecionadas) { oldValue, newValue in
+                    processarSelecaoHotel(antigo: oldValue, novo: newValue)
+                }
+            }
+        }
+
+        func processarSelecaoHotel(antigo: Set<DateComponents>, novo: Set<DateComponents>) {
+            let calendar = Calendar.current
+            
+            // Transformar em datas reais para comparar
+            let datasNovas = novo.compactMap { calendar.date(from: $0) }.sorted()
+            let datasAntigas = antigo.compactMap { calendar.date(from: $0) }.sorted()
+
+            // LÓGICA: Se o usuário clicou em algo novo após já ter um intervalo completo,
+            // nós limpamos tudo e deixamos apenas o novo clique (Reset para nova reserva)
+            if datasAntigas.count > 2 && datasNovas.count > datasAntigas.count {
+                if let ultimoClique = datasNovas.first(where: { !datasAntigas.contains($0) }) {
+                    let novoComponente = calendar.dateComponents([.calendar, .era, .year, .month, .day], from: ultimoClique)
+                    DispatchQueue.main.async {
+                        self.datasSelecionadas = [novoComponente]
+                    }
+                    return
+                }
+            }
+
+            // Se temos pelo menos duas datas, preenchemos o intervalo
+            guard datasNovas.count >= 2, let primeira = datasNovas.first, let ultima = datasNovas.last else { return }
+            
+            var intervaloCompleto = Set<DateComponents>()
+            var dataAtual = primeira
+            
+            while dataAtual <= ultima {
+                let dc = calendar.dateComponents([.calendar, .era, .year, .month, .day], from: dataAtual)
+                intervaloCompleto.insert(dc)
+                guard let proxima = calendar.date(byAdding: .day, value: 1, to: dataAtual) else { break }
+                dataAtual = proxima
+            }
+
+            if intervaloCompleto != novo {
+                DispatchQueue.main.async {
+                    self.datasSelecionadas = intervaloCompleto
+                }
+            }
+        }
+
+        func calcularExtremos() -> (inicio: Date, fim: Date)? {
+            let datas = datasSelecionadas.compactMap { Calendar.current.date(from: $0) }.sorted()
+            guard let inicio = datas.first, let fim = datas.last, datas.count >= 2 else { return nil }
+            return (inicio, fim)
+        }
+}
+struct ConteudoHospedes: View { // Estados para armazenar a contagem
+    @State private var adultos = 1
+    @State private var criancas = 0
+    
+    var body: some View {
+        VStack(spacing: 25) {
+            /*Text("Quem vai viajar?")
+                .font(.headline)
+                .foregroundColor(.primary)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            */
+            // Lista de seletores
+            VStack(spacing: 20) {
+                ContadorLinha(titulo: "Adultos", subtitulo: "13 anos ou mais", valor: $adultos, limiteMinimo: 1)
+                ContadorLinha(titulo: "Crianças", subtitulo: "2 a 12 anos", valor: $criancas)
+            }
+            .padding()
+            .cornerRadius(15)
+            .shadow(color: .black.opacity(0.05), radius: 10)
+            
+            /*Text("Total: \(adultos + criancas) hóspedes")
+                .font(.subheadline)
+             .foregroundColor(.gray)*/
+        }
+        .padding(20)
+    }
+}
+
+// Componente reutilizável para cada linha de hóspede
+struct ContadorLinha: View {
+    let titulo: String
+    let subtitulo: String
+    @Binding var valor: Int
+    var limiteMinimo: Int = 0
+    
+    var body: some View {
+        HStack {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(titulo)
+                    .font(.body)
+                    .fontWeight(.semibold)
+                Text(subtitulo)
+                    .font(.caption)
+                    .foregroundColor(.gray)
+            }
+            
+            Spacer()
+            
+            HStack(spacing: 15) {
+                // Botão Menos
+                Button(action: { if valor > limiteMinimo { valor -= 1 } }) {
+                    Image(systemName: "minus.circle")
+                        .font(.title2)
+                        .foregroundColor(valor > limiteMinimo ? .colorPrincipalTurquoise : .gray.opacity(0.3))
+                }
+                
+                Text("\(valor)")
+                    .font(.body)
+                    .fontWeight(.medium)
+                    .frame(width: 30)
+                
+                // Botão Mais
+                Button(action: { valor += 1 }) {
+                    Image(systemName: "plus.circle")
+                        .font(.title2)
+                        .foregroundColor(.colorPrincipalTurquoise)
+                }
+            }
+        }
+    }
+}
+struct ConteudoDestino: View {
+    @Binding var destinoSelecionado: String
+    @Binding var abaAtiva: AbaReserva
+    @State private var textoBusca = ""
+    
+    // 1. Os dados fixos devem estar aqui dentro
+    let todasRegioes = [
+        Regiao(nome: "Santo Amaro", cidade: "São Paulo", nomeImagem: "santo_amaro"),
+        Regiao(nome: "Pinheiros", cidade: "São Paulo", nomeImagem: "pinheiros"),
+        Regiao(nome: "Brooklin", cidade: "São Paulo", nomeImagem: "brooklin")
+    ]
+    
+    // 2. A variável 'filtrados' PRECISA estar aqui para o ForEach encontrar
+    var filtrados: [Regiao] {
+        if textoBusca.isEmpty {
+            return todasRegioes
+        } else {
+            return todasRegioes.filter { $0.nome.localizedCaseInsensitiveContains(textoBusca) }
+        }
+    }
+    
+    var body: some View {
+        VStack(spacing: 0) {
+            // Barra de busca
+            HStack {
+                Image(systemName: "magnifyingglass")
+                    .foregroundColor(.gray)
+                TextField("Procure pela região", text: $textoBusca)
+                    .textFieldStyle(.plain)
+            }
+            .padding(12)
+            .background(Color.white.opacity(0.8))
+            .cornerRadius(30)
+            .padding()
+
+            ScrollView {
+                VStack(spacing: 12) {
+                    // Agora o escopo vai encontrar o 'filtrados' acima
+                    ForEach(filtrados) { regiao in
+                        Button(action: {
+                            self.destinoSelecionado = regiao.nome
+                            self.abaAtiva = .inativo
+                        }) {
+                            HStack(spacing: 15) {
+                                // Fallback seguro para imagem
+                                if let img = UIImage(named: regiao.nomeImagem) {
+                                    Image(uiImage: img)
+                                        .resizable()
+                                        .aspectRatio(contentMode: .fill)
+                                        .frame(width: 70, height: 70)
+                                        .cornerRadius(10)
+                                        .clipped()
+                                } else {
+                                    RoundedRectangle(cornerRadius: 10)
+                                        .fill(Color.gray.opacity(0.2))
+                                        .frame(width: 70, height: 70)
+                                        .overlay(Image(systemName: "mappin.and.ellipse").foregroundColor(.gray))
+                                }
+                                
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text(regiao.nome)
+                                        .font(.system(size: 17, weight: .semibold))
+                                        .foregroundColor(.primary)
+                                    Text(regiao.cidade)
+                                        .font(.system(size: 14))
+                                        .foregroundColor(.secondary)
+                                }
+                                Spacer()
+                            }
+                            .padding(10)
+                            .background(Color.white.opacity(0.9))
+                            .cornerRadius(15)
+                        }
+                    }
+                }
+                .padding(.horizontal)
+            }
+            // 3. Limite de altura para não bugar o resto da tela
+            .frame(maxHeight: 350)
+        }
+    }
+}
 
 #Preview {
     // Exemplo de como ele se comporta sobre outros elementos
     VStack {
-        ComponenteReserva()
+        filterButtons()
         
         Text("Este texto NÃO será empurrado para baixo")
             .font(.headline)

@@ -15,7 +15,7 @@ struct Services: View {
             ZStack{
                 Color.colorBackground.ignoresSafeArea()
                 VStack(alignment: .leading){
-                    ProgressBar()
+                    ProgressBar(progress: 0.33)
                     Text("Serviços")
                         .font(.system(size: 28, weight: .bold))
                         .foregroundStyle(.colorPrincipalTurquoise)
@@ -28,6 +28,7 @@ struct Services: View {
                                     onToggle: { viewModel.toggleSelection(id: service.id) }
                                 )
                             }
+                            
                             Text("Os serviços adicionais selecionados serão cobrados por dia. Podem ser alterados em “Meu Quarto”.")
                                 .font(.system(size: 12, weight: .regular))
                                 .foregroundStyle(.alertText)
@@ -37,14 +38,20 @@ struct Services: View {
 
                     HStack {
                         Spacer()
-                        priceButton(text: "Serviços", price: viewModel.totalPrice, buttonText: "Confirmar Serviços", radius: 30, colorTextButton: .colorBackground, colorButton: .colorPrincipalTurquoise, widthFrame: 300, heightFrame: 50, tela: Services())
+                        priceButton(text: "Serviços", price: viewModel.totalPrice, buttonText: "Confirmar Serviços", radius: 30, colorTextButton: .colorBackground, colorButton: .colorPrincipalTurquoise, widthFrame: 300, heightFrame: 50, tela: Verification())
                         Spacer()
                     }
                     
                 }
                 .padding()
+                .padding(.top, 100)
+                .toolbarBackground(.hidden, for: .navigationBar)
+                .ignoresSafeArea(.container, edges: .top)
+
             }
+            
         }
+        
     }
 }
 

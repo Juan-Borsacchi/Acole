@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct ProgressBar: View {
-    @State private var progress = 0.33
+    @State var progress: Float
     var body: some View {
         ProgressView(value: progress)
             .padding(.vertical)
@@ -18,5 +18,5 @@ struct ProgressBar: View {
 }
 
 #Preview {
-    ProgressBar()
+    ProgressBar(progress: 0.33)
 }

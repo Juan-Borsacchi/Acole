@@ -40,12 +40,12 @@ struct roomsOptions: View {
                             VStack(alignment: .leading){
                                 Text(typeRoom)
                                     .font(.system(size: 18, weight: .bold))
-                                    .foregroundColor(.white)
+                                    .foregroundColor(.colorOffWhite)
                                     .offset(y: 58)
                                 HStack {
                                     Text(location + " - São Paulo")
                                         .font(.system(size: 14))
-                                        .foregroundColor(.white)
+                                        .foregroundColor(.colorOffWhite)
                                         .offset(y: 60)
                                     
                                     Stars(rating: ratingStars, colorStars: colorStars)
@@ -112,7 +112,7 @@ struct roomsOptions: View {
                 }
             }
             .frame(width: 252, height: 140)
-            .background(.white)
+            .background(.colorOffWhite)
             
         }
         .frame(width: 252, height: 300)

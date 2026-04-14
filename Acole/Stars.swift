@@ -22,5 +22,5 @@ struct Stars: View {
 }
 
 #Preview {
-    Stars(rating: 5, colorStars: .white)
+    Stars(rating: 5, colorStars: .turquoisePastel)
 }

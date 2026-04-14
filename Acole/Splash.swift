@@ -18,5 +18,5 @@ struct Splash: View {
 }
 
 #Preview {
-    Splash()
+    LogIn()
 }

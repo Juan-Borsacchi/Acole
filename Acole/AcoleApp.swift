@@ -11,7 +11,7 @@ import SwiftUI
 struct AcoleApp: App {
     var body: some Scene {
         WindowGroup {
-            Splash()
+            ReserveInfos()
         }
     }
 }

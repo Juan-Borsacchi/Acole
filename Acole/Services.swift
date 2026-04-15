@@ -11,7 +11,7 @@ struct Services: View {
     @StateObject private var viewModel = serviceViewModel()
     
     var body: some View {
-        NavigationStack{
+        //NavigationStack{
             ZStack{
                 Color.colorBackground.ignoresSafeArea()
                 VStack(alignment: .leading){
@@ -57,7 +57,7 @@ struct Services: View {
 
             }
             
-        }
+        //}
         
     }
 }

@@ -9,7 +9,7 @@ import SwiftUI
 
 struct Verification: View {
     var body: some View {
-        NavigationStack {
+        //NavigationStack {
             ZStack {
                 Color.colorBackground.ignoresSafeArea()
                 
@@ -50,7 +50,7 @@ struct Verification: View {
                 .ignoresSafeArea()
             }
             .toolbarBackground(.hidden, for: .navigationBar)
-        }
+        //}
     }
 }
 

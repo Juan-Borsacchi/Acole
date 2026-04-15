@@ -39,7 +39,7 @@ struct Confirmation: View {
                 }
             }
             .navigationDestination(isPresented: $navigateToHome) {
-                Reserve()
+                ToolBar()
             }
         }
     }

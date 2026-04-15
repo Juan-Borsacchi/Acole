@@ -9,7 +9,7 @@ import SwiftUI
 
 struct ReserveInfos: View {
     var body: some View {
-        NavigationStack{
+        //NavigationStack{
             ZStack {
                 Color.colorBackground.ignoresSafeArea()
                 ScrollView (.vertical, showsIndicators: false){
@@ -150,7 +150,7 @@ struct ReserveInfos: View {
                 
                 
             }
-        }
+        //}
     }
 }
 

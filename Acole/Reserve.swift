@@ -26,7 +26,7 @@ struct Reserve: View {
     }
     
     var body: some View {
-        NavigationStack {
+        //NavigationStack {
             ZStack(alignment: .top) {
                 Color.colorBackground.ignoresSafeArea()
                 
@@ -48,7 +48,7 @@ struct Reserve: View {
                                 ScrollOptions(
                                     titulo: destinoSelecionado.isEmpty ? "Ofertas" : hotel,
                                     subtitulo: "Quartos",
-                                    showSubtitle: true
+                                    showSubtitle: destinoSelecionado.isEmpty ? true : false
                                 )
                             }
                             
@@ -76,7 +76,7 @@ struct Reserve: View {
                 }
                 .padding(.horizontal)
             }
-        }
+        //}
         .navigationBarBackButtonHidden(true)
     }
 }

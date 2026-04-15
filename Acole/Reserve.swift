@@ -9,47 +9,70 @@ import SwiftUI
 
 
 struct Reserve: View {
+    @State private var destinoSelecionado: String = ""
+    @State private var adultos: Int = 1
+    @State private var criancas: Int = 0
+    @State private var datasSelecionadas: Set<DateComponents> = []
+    @State private var hospedesAtivado: Bool = false
+    
+    var hoteisFiltrados: [String] {
+        let todosHoteis = ["Akasana House", "Plaza Hotel", "Jequitimar", "Sheraton", "Blue Tree"]
+        
+        if destinoSelecionado.isEmpty {
+            return todosHoteis
+        } else {
+           return todosHoteis.filter { $0.contains("Akasana") || $0.contains("Plaza") }
+        }
+    }
+    
     var body: some View {
         NavigationStack {
-            ZStack(alignment: .top) { // Alinhamos tudo ao topo
+            ZStack(alignment: .top) {
                 Color.colorBackground.ignoresSafeArea()
                 
                 // --- CAMADA 1: CONTEÚDO (Fundo) ---
                 VStack(alignment: .leading, spacing: 0) {
-                    HStack {
-                        Spacer()
-                        Image(systemName: "person.crop.circle.fill")
-                            .resizable()
-                            .frame(width: 45, height: 45)
-                            .foregroundStyle(.turquoisePastel)
-                            .background(.colorPrincipalTurquoise)
-                            .cornerRadius(100)
-                            .padding(.horizontal)
-                    }
+                    perfilIcon()
                     
                     Text("Inicie a sua reserva")
                         .font(.system(size: 28, weight: .bold))
                         .foregroundStyle(.colorContrastBrown)
                         .padding(.horizontal, 20)
-                        .padding(.bottom, 80) // ESPAÇO IMPORTANTE: Reserva o lugar onde os botões ficam parados
+                        .padding(.bottom, 80)
                     
                     ScrollView(showsIndicators: false) {
                         VStack(spacing: 20) {
-                            ScrollOptions(titulo: "Ofertas", subtitulo: "Quartos", showSubtitle: true)
-                            ScrollOptions(titulo: "Quartos em Destaque", subtitulo: "Quartos", showSubtitle: false)
-                            ScrollOptions(titulo: "Reserva Imediata", subtitulo: "Período", showSubtitle: true)
+
+                            ForEach(hoteisFiltrados, id: \.self) { hotel in
+ 
+                                ScrollOptions(
+                                    titulo: destinoSelecionado.isEmpty ? "Ofertas" : hotel,
+                                    subtitulo: "Quartos",
+                                    showSubtitle: true
+                                )
+                            }
                             
+
+                            if !destinoSelecionado.isEmpty && hoteisFiltrados.isEmpty {
+                                Text("Nenhum hotel encontrado em \(destinoSelecionado)")
+                                    .foregroundColor(.gray)
+                                    .padding()
+                            }
                         }
                     }
                 }
                 .padding(.horizontal)
                 
-                // --- CAMADA 2: FILTRO (Frente) ---
-                // Ele flutua sobre o ScrollView
+
                 VStack {
-                    // Posiciona o filtro exatamente abaixo do texto "Inicie sua reserva"
-                    filterButtons()
-                        .padding(.top, 100) // Ajuste esse valor para alinhar perfeitamente
+                    filterButtons(
+                        destinoSelecionado: $destinoSelecionado,
+                        adultos: $adultos,
+                        criancas: $criancas,
+                        datasSelecionadas: $datasSelecionadas,
+                        hospedesAtivado: $hospedesAtivado
+                    )
+                        .padding(.top, 100)
                 }
                 .padding(.horizontal)
             }

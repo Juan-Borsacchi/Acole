@@ -12,8 +12,47 @@ enum AbaReserva {
 }
 
 struct filterButtons: View {
+    @Binding var destinoSelecionado: String
+    @Binding var adultos: Int
+    @Binding var criancas: Int
+    @Binding var datasSelecionadas: Set<DateComponents>
+    @Binding var hospedesAtivado: Bool
+    
     @State private var abaAtiva: AbaReserva = .inativo
-    @State private var destinoSelecionado: String = ""
+    
+    private var tituloHospedes: String {
+        if hospedesAtivado {
+            return "\(adultos + criancas) Hóspedes"
+        } else {
+            return "Hóspedes"
+        }
+    }
+    
+    private var textoPeriodo: String {
+        let datas = datasSelecionadas.compactMap { Calendar.current.date(from: $0) }.sorted()
+        guard let inicio = datas.first, let fim = datas.last else { return "Período" }
+        
+        let formatter = DateFormatter()
+        let calendar = Calendar.current
+        
+        let anoInicio = calendar.component(.year, from: inicio)
+        let anoFim = calendar.component(.year, from: fim)
+        
+        if anoInicio != anoFim {
+            formatter.dateFormat = "dd/MM/yy"
+        } else {
+            formatter.dateFormat = "dd/MM"
+        }
+        
+        if inicio == fim {
+            return formatter.string(from: inicio)
+        } else if anoInicio == anoFim{
+            return "\(formatter.string(from: inicio)) - \(formatter.string(from: fim))"
+        }
+        else {
+            return "\(formatter.string(from: inicio)) \(formatter.string(from: fim))"
+        }
+    }
     
     private var cantos: (se: CGFloat, sd: CGFloat, ie: CGFloat, id: CGFloat) {
         switch abaAtiva {
@@ -23,21 +62,21 @@ struct filterButtons: View {
     }
     
     var body: some View {
-        // Usamos um ZStack com alinhamento no topo para o conteúdo expandir "por cima"
         ZStack(alignment: .top) {
-            
             VStack(spacing: 0) {
-                // --- CABEÇALHO ---
                 HStack(spacing: 0) {
-                    BotaoAba(titulo: "Período", tipo: .periodo, abaAtiva: abaAtiva) { alternarAba(.periodo) }
+                    // ATUALIZADO: Título agora usa a variável dinâmica textoPeriodo
+                    BotaoAba(titulo: textoPeriodo, tipo: .periodo, abaAtiva: abaAtiva) { alternarAba(.periodo) }
                     
                     divisor
-                    
-                    BotaoAba(titulo: "Hóspedes", tipo: .hospedes, abaAtiva: abaAtiva) { alternarAba(.hospedes) }
+                    BotaoAba(titulo: tituloHospedes, // Usa a lógica condicional acima
+                             tipo: .hospedes,
+                             abaAtiva: abaAtiva
+                    ) {
+                        alternarAba(.hospedes) }
                     
                     divisor
-                    
-                    BotaoAba(titulo: "Destino", tipo: .destino, abaAtiva: abaAtiva) { alternarAba(.destino) }
+                    BotaoAba(titulo: destinoSelecionado.isEmpty ? "Destino" : destinoSelecionado, tipo: .destino, abaAtiva: abaAtiva) { alternarAba(.destino) }
                 }
                 .frame(height: 60)
                 .background(Color.header)
@@ -52,8 +91,8 @@ struct filterButtons: View {
                 if abaAtiva != .inativo {
                     VStack {
                         switch abaAtiva {
-                        case .periodo: ConteudoPeriodo()
-                        case .hospedes: ConteudoHospedes()
+                        case .periodo: ConteudoPeriodo(datasSelecionadas: $datasSelecionadas)
+                        case .hospedes: ConteudoHospedes(adultos: $adultos, criancas: $criancas)
                         case .destino: ConteudoDestino(destinoSelecionado: $destinoSelecionado, abaAtiva: $abaAtiva)
                         default: EmptyView()
                         }
@@ -70,8 +109,6 @@ struct filterButtons: View {
             }
             .padding(.horizontal)
         }
-        //.frame(height: 60, alignment: .top)
-        //.frame(height: 60, alignment: .top)
         .zIndex(10)
         .animation(.spring(response: 0.4, dampingFraction: 0.8), value: abaAtiva)
     }
@@ -84,7 +121,14 @@ struct filterButtons: View {
     }
     
     private func alternarAba(_ aba: AbaReserva) {
-        abaAtiva = (abaAtiva == aba) ? .inativo : aba
+        if aba == .hospedes && !hospedesAtivado {
+            hospedesAtivado = true
+            adultos = 1 // Define 1 adulto automaticamente no primeiro clique
+        }
+        
+        withAnimation(.spring()) {
+            abaAtiva = (abaAtiva == aba) ? .inativo : aba
+        }
     }
 }
 
@@ -104,7 +148,7 @@ struct BotaoAba: View {
                 .foregroundColor(estaAtiva ? .colorContrastBrown : .white)
                 .frame(maxWidth: .infinity)
                 .frame(height: 60)
-                // --- LOGICA CORRIGIDA AQUI ---
+            // --- LOGICA CORRIGIDA AQUI ---
                 .background(
                     estaAtiva ? Color.color : (menuAberto ? Color.offHeader : Color.clear)
                 )
@@ -115,83 +159,85 @@ struct BotaoAba: View {
 
 // --- VIEWS DE CONTEÚDO ---
 struct ConteudoPeriodo: View {
-    @State private var datasSelecionadas: Set<DateComponents> = []
-        let dateRange: PartialRangeFrom<Date> = Calendar.current.startOfDay(for: Date())...
-
-        var body: some View {
-            VStack {
-                MultiDatePicker(
-                    "Selecione o período",
-                    selection: $datasSelecionadas,
-                    in: dateRange
-                )
-                .datePickerStyle(.graphical)
-                .scaleEffect(0.85)
-                .frame(height: 275)
-                .padding()
-                .tint(.colorPrincipalTurquoise)
-                .onChange(of: datasSelecionadas) { oldValue, newValue in
-                    processarSelecaoHotel(antigo: oldValue, novo: newValue)
-                }
+    // CORREÇÃO CRÍTICA: Removido o @State local. Agora usa apenas o @Binding.
+    @Binding var datasSelecionadas: Set<DateComponents>
+    let dateRange: PartialRangeFrom<Date> = Calendar.current.startOfDay(for: Date())...
+    
+    var body: some View {
+        VStack {
+            MultiDatePicker(
+                "Selecione o período",
+                selection: $datasSelecionadas,
+                in: dateRange
+            )
+            .datePickerStyle(.graphical)
+            .scaleEffect(0.85)
+            .frame(height: 275)
+            .padding()
+            .tint(.colorPrincipalTurquoise)
+            .onChange(of: datasSelecionadas) { oldValue, newValue in
+                processarSelecaoHotel(antigo: oldValue, novo: newValue)
             }
         }
-
-        func processarSelecaoHotel(antigo: Set<DateComponents>, novo: Set<DateComponents>) {
-            let calendar = Calendar.current
-            
-            // Transformar em datas reais para comparar
-            let datasNovas = novo.compactMap { calendar.date(from: $0) }.sorted()
-            let datasAntigas = antigo.compactMap { calendar.date(from: $0) }.sorted()
-
-            // LÓGICA: Se o usuário clicou em algo novo após já ter um intervalo completo,
-            // nós limpamos tudo e deixamos apenas o novo clique (Reset para nova reserva)
-            if datasAntigas.count > 2 && datasNovas.count > datasAntigas.count {
-                if let ultimoClique = datasNovas.first(where: { !datasAntigas.contains($0) }) {
-                    let novoComponente = calendar.dateComponents([.calendar, .era, .year, .month, .day], from: ultimoClique)
-                    DispatchQueue.main.async {
-                        self.datasSelecionadas = [novoComponente]
-                    }
-                    return
-                }
-            }
-
-            // Se temos pelo menos duas datas, preenchemos o intervalo
-            guard datasNovas.count >= 2, let primeira = datasNovas.first, let ultima = datasNovas.last else { return }
-            
-            var intervaloCompleto = Set<DateComponents>()
-            var dataAtual = primeira
-            
-            while dataAtual <= ultima {
-                let dc = calendar.dateComponents([.calendar, .era, .year, .month, .day], from: dataAtual)
-                intervaloCompleto.insert(dc)
-                guard let proxima = calendar.date(byAdding: .day, value: 1, to: dataAtual) else { break }
-                dataAtual = proxima
-            }
-
-            if intervaloCompleto != novo {
+    }
+    
+    func processarSelecaoHotel(antigo: Set<DateComponents>, novo: Set<DateComponents>) {
+        let calendar = Calendar.current
+        
+        // Transformar em datas reais para comparar
+        let datasNovas = novo.compactMap { calendar.date(from: $0) }.sorted()
+        let datasAntigas = antigo.compactMap { calendar.date(from: $0) }.sorted()
+        
+        // LÓGICA: Se o usuário clicou em algo novo após já ter um intervalo completo,
+        // nós limpamos tudo e deixamos apenas o novo clique (Reset para nova reserva)
+        if datasAntigas.count > 2 && datasNovas.count > datasAntigas.count {
+            if let ultimoClique = datasNovas.first(where: { !datasAntigas.contains($0) }) {
+                let novoComponente = calendar.dateComponents([.calendar, .era, .year, .month, .day], from: ultimoClique)
                 DispatchQueue.main.async {
-                    self.datasSelecionadas = intervaloCompleto
+                    self.datasSelecionadas = [novoComponente]
                 }
+                return
             }
         }
-
-        func calcularExtremos() -> (inicio: Date, fim: Date)? {
-            let datas = datasSelecionadas.compactMap { Calendar.current.date(from: $0) }.sorted()
-            guard let inicio = datas.first, let fim = datas.last, datas.count >= 2 else { return nil }
-            return (inicio, fim)
+        
+        // Se temos pelo menos duas datas, preenchemos o intervalo
+        guard datasNovas.count >= 2, let primeira = datasNovas.first, let ultima = datasNovas.last else { return }
+        
+        var intervaloCompleto = Set<DateComponents>()
+        var dataAtual = primeira
+        
+        while dataAtual <= ultima {
+            let dc = calendar.dateComponents([.calendar, .era, .year, .month, .day], from: dataAtual)
+            intervaloCompleto.insert(dc)
+            guard let proxima = calendar.date(byAdding: .day, value: 1, to: dataAtual) else { break }
+            dataAtual = proxima
         }
+        
+        if intervaloCompleto != novo {
+            DispatchQueue.main.async {
+                self.datasSelecionadas = intervaloCompleto
+            }
+        }
+    }
+    
+    func calcularExtremos() -> (inicio: Date, fim: Date)? {
+        let datas = datasSelecionadas.compactMap { Calendar.current.date(from: $0) }.sorted()
+        guard let inicio = datas.first, let fim = datas.last, datas.count >= 2 else { return nil }
+        return (inicio, fim)
+    }
 }
-struct ConteudoHospedes: View { // Estados para armazenar a contagem
-    @State private var adultos = 1
-    @State private var criancas = 0
+struct ConteudoHospedes: View {
+    @Binding var adultos: Int
+    @Binding var criancas: Int
+    
     
     var body: some View {
         VStack(spacing: 25) {
             /*Text("Quem vai viajar?")
-                .font(.headline)
-                .foregroundColor(.primary)
-                .frame(maxWidth: .infinity, alignment: .leading)
-            */
+             .font(.headline)
+             .foregroundColor(.primary)
+             .frame(maxWidth: .infinity, alignment: .leading)
+             */
             // Lista de seletores
             VStack(spacing: 20) {
                 ContadorLinha(titulo: "Adultos", subtitulo: "13 anos ou mais", valor: $adultos, limiteMinimo: 1)
@@ -202,7 +248,7 @@ struct ConteudoHospedes: View { // Estados para armazenar a contagem
             .shadow(color: .black.opacity(0.05), radius: 10)
             
             /*Text("Total: \(adultos + criancas) hóspedes")
-                .font(.subheadline)
+             .font(.subheadline)
              .foregroundColor(.gray)*/
         }
         .padding(20)
@@ -259,8 +305,8 @@ struct ConteudoDestino: View {
     
     // 1. Os dados fixos devem estar aqui dentro
     let todasRegioes = [
-        Regiao(nome: "Santo Amaro", cidade: "São Paulo", nomeImagem: "santo_amaro"),
-        Regiao(nome: "Pinheiros", cidade: "São Paulo", nomeImagem: "pinheiros"),
+        /*Regiao(nome: "Santo Amaro", cidade: "São Paulo", nomeImagem: "santo_amaro"),
+        Regiao(nome: "Pinheiros", cidade: "São Paulo", nomeImagem: "pinheiros"),*/
         Regiao(nome: "Brooklin", cidade: "São Paulo", nomeImagem: "brooklin")
     ]
     
@@ -286,7 +332,7 @@ struct ConteudoDestino: View {
             .background(Color.white.opacity(0.8))
             .cornerRadius(30)
             .padding()
-
+            
             ScrollView {
                 VStack(spacing: 12) {
                     // Agora o escopo vai encontrar o 'filtrados' acima
@@ -338,7 +384,13 @@ struct ConteudoDestino: View {
 #Preview {
     // Exemplo de como ele se comporta sobre outros elementos
     VStack {
-        filterButtons()
+        filterButtons(
+            destinoSelecionado: .constant("Brooklin"),
+            adultos: .constant(2),
+            criancas: .constant(1),
+            datasSelecionadas: .constant([]),
+            hospedesAtivado: .constant(false)
+        )
         
         Text("Este texto NÃO será empurrado para baixo")
             .font(.headline)

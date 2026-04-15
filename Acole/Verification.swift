@@ -36,7 +36,7 @@ struct Verification: View {
                 .padding()
             }
             .safeAreaInset(edge: .bottom) {
-                priceButton(text: "Serviços", price: 300,buttonText: "Entrar", radius: 30, colorTextButton: .colorBackground, colorButton: .colorPrincipalTurquoise, widthFrame: 300, heightFrame: 50, tela: Payment())
+                priceButton(text: "Serviços", price: 300,buttonText: "Entrar", radius: 30, colorTextButton: .colorBackground, colorButton: .colorPrincipalTurquoise, widthFrame: 300, heightFrame: 50, back: .colorBackground, tela: Payment())
             }
             .toolbarBackground(.hidden, for: .navigationBar)
         }

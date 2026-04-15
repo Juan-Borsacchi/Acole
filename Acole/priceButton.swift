@@ -10,6 +10,7 @@ struct priceButton<Destino: View>: View {
     var colorButton: Color
     var widthFrame: CGFloat = 0
     var heightFrame: CGFloat = 0
+    var back: Color
     
     
     @State private var irParaTela = false
@@ -18,6 +19,8 @@ struct priceButton<Destino: View>: View {
     
     var body: some View {
         ZStack{
+            Color(back)
+                .shadow(color: Color.colorContrastBrown.opacity(0.3), radius: 10, x: 0, y: -3)
             VStack{
                 HStack{
                     Text(text)
@@ -44,9 +47,14 @@ struct priceButton<Destino: View>: View {
                     tela
                 }
             }
+            .padding(.vertical, 10)
+
         }
+        .frame(height: 150)
     }
+        
 }
 #Preview {
-    priceButton(text: "Serviços", price: 300,buttonText: "Entrar", radius: 30, colorTextButton: .colorBackground, colorButton: .colorPrincipalTurquoise, widthFrame: 300, heightFrame: 50, tela: Reserve())
+    priceButton(text: "Serviços", price: 300,buttonText: "Entrar", radius: 30, colorTextButton: .colorBackground, colorButton: .colorPrincipalTurquoise, widthFrame: 300, heightFrame: 50, back: .colorBackground , tela: Reserve())
+        
 }

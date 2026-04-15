@@ -14,7 +14,7 @@ struct perfilIcon: View {
             Image(systemName: "person.crop.circle.fill")
                 .resizable()
                 .frame(width: 45, height: 45)
-                .foregroundColor(.colorOffWhite)
+                .foregroundColor(.turquoisePastel)
                 .background(.colorPrincipalTurquoise)
                 .cornerRadius(40)
                 .padding(.horizontal)

@@ -16,7 +16,7 @@ struct Reserve: View {
     @State private var hospedesAtivado: Bool = false
     
     var hoteisFiltrados: [String] {
-        let todosHoteis = ["Akasana House", "Plaza Hotel", "Jequitimar", "Sheraton", "Blue Tree"]
+        let todosHoteis = ["Akasana House", "Plaza Hotel", "Jequitimar"]
         
         if destinoSelecionado.isEmpty {
             return todosHoteis
@@ -30,7 +30,7 @@ struct Reserve: View {
             ZStack(alignment: .top) {
                 Color.colorBackground.ignoresSafeArea()
                 
-                // --- CAMADA 1: CONTEÚDO (Fundo) ---
+                //CONTEÚDO (Fundo)
                 VStack(alignment: .leading, spacing: 0) {
                     perfilIcon()
                     

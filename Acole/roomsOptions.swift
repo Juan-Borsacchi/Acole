@@ -20,22 +20,22 @@ struct roomsOptions: View {
     var totalPrice: String
     
     var body: some View {
-        
-        VStack { //Forma geral
-            VStack { //Imagem e título
-                ZStack {
-                    Image(imageRoom)
-                        .resizable()
-                        .frame(width: 262, height: 200)
-                    
-                    LinearGradient( //Sombra na frente da imagem
-                        gradient: Gradient(colors: [Color.colorContrastBrown.opacity(0.7), Color.clear]),
-                        startPoint: .bottom,
-                        endPoint: .top
-                    )
-                    .frame(height: 165)
-                    .allowsHitTesting(false) //Não bloqueia cliques na imagem
-                    
+        NavigationStack{
+            VStack { //Forma geral
+                VStack { //Imagem e título
+                    ZStack {
+                        Image(imageRoom)
+                            .resizable()
+                            .frame(width: 262, height: 200)
+                        
+                        LinearGradient( //Sombra na frente da imagem
+                            gradient: Gradient(colors: [Color.colorContrastBrown.opacity(0.7), Color.clear]),
+                            startPoint: .bottom,
+                            endPoint: .top
+                        )
+                        .frame(height: 165)
+                        .allowsHitTesting(false) //Não bloqueia cliques na imagem
+                        
                         .overlay(
                             VStack(alignment: .leading){
                                 Text(typeRoom)
@@ -52,74 +52,75 @@ struct roomsOptions: View {
                                         .offset(y: 60)
                                 }
                             }
-                            .padding(.trailing, 25)
+                                .padding(.trailing, 25)
                         )
-                }
-            }
-            .frame(width: 262, height: 150)
-                
-            VStack (spacing: 18){ //Caixa branca de cima
-               
-                VStack(alignment: .leading, spacing: 8){ //Informacoes quarto
-                    HStack {
-                        Image(systemName: "person.2")
-                            .font(.system(size: 13))
-                            .foregroundColor(.gray)
-                        Text(personCapacity)
-                            .font(.system(size: 12))
-                            .foregroundColor(.gray)
-                    }
-                    HStack{
-                        Image(systemName: "bed.double")
-                            .font(.system(size: 13))
-                            .foregroundColor(.gray)
-                        Text(typeBed)
-                            .font(.system(size: 12))
-                            .foregroundColor(.gray)
-                    }
-                    HStack{
-                        Image(systemName: "calendar")
-                            .font(.system(size: 15))
-                            .foregroundColor(.gray)
-                        Text("03/04/26 - 06/04/26")
-                            .font(.system(size: 12))
-                            .foregroundColor(.gray)
                     }
                 }
-                .padding(.trailing, 65) //Deixa de lado
+                .frame(width: 262, height: 150)
                 
-                HStack{ // Precos
-                    Text("Dia R$ " + dayPrice)
-                        .foregroundColor(.colorContrastBrown)
-                        .font(.system(size: 10, weight: .bold))
-                        .padding(.horizontal, 13)
-                        .frame(width: 105, height: 20)
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 20)
-                                .stroke(.colorContrastBrown, lineWidth: 1)
-                        )
+                VStack (spacing: 18){ //Caixa branca de cima
                     
-                    HStack{ //HStack para poder aplicar o fundo do texto
-                        Text("Total: R$ " + totalPrice)
+                    VStack(alignment: .leading, spacing: 8){ //Informacoes quarto
+                        HStack {
+                            Image(systemName: "person.2")
+                                .font(.system(size: 13))
+                                .foregroundColor(.gray)
+                            Text(personCapacity)
+                                .font(.system(size: 12))
+                                .foregroundColor(.gray)
+                        }
+                        HStack{
+                            Image(systemName: "bed.double")
+                                .font(.system(size: 13))
+                                .foregroundColor(.gray)
+                            Text(typeBed)
+                                .font(.system(size: 12))
+                                .foregroundColor(.gray)
+                        }
+                        HStack{
+                            Image(systemName: "calendar")
+                                .font(.system(size: 15))
+                                .foregroundColor(.gray)
+                            Text("03/04/26 - 06/04/26")
+                                .font(.system(size: 12))
+                                .foregroundColor(.gray)
+                        }
                     }
+                    .padding(.trailing, 65) //Deixa de lado
+                    
+                    HStack{ // Precos
+                        Text("Dia R$ " + dayPrice)
+                            .foregroundColor(.colorContrastBrown)
+                            .font(.system(size: 10, weight: .bold))
+                            .padding(.horizontal, 13)
+                            .frame(width: 105, height: 20)
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 20)
+                                    .stroke(.colorContrastBrown, lineWidth: 1)
+                            )
+                        
+                        HStack{ //HStack para poder aplicar o fundo do texto
+                            Text("Total: R$ " + totalPrice)
+                        }
                         .font(.system(size: 10, weight: .bold))
                         .padding(.horizontal, 13)
                         .frame(width: 120, height: 20)
                         .foregroundColor(.white)
                         .background(.colorContrastBrown)
                         .cornerRadius(20)
-
+                        
+                    }
                 }
+                .frame(width: 252, height: 140)
+                .background(.colorOffWhite)
+                
             }
-            .frame(width: 252, height: 140)
-            .background(.colorOffWhite)
+            .frame(width: 252, height: 300)
+            .cornerRadius(20)
+            .shadow(color: Color.colorContrastBrown.opacity(0.3), radius: 3.5, x:0, y:0)
             
         }
-        .frame(width: 252, height: 300)
-        .cornerRadius(20)
-        .shadow(color: Color.colorContrastBrown.opacity(0.3), radius: 3.5, x:0, y:0)
-            
-        }
+    }
         
         
         

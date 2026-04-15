@@ -20,6 +20,11 @@ struct PasswordBoxItem: View {
             SecureField(senha.placeHolder, text: $passwordUser)
                 .foregroundColor(senha.colorUserText)
                 .font(.system(size: 14))
+            //Para ajeitar o bug da senha
+                .textContentType(.oneTimeCode)
+                .submitLabel(.next)
+                .autocorrectionDisabled(true)
+                .textInputAutocapitalization(.never)
         }
         //Caixas de texto Email
         .padding(.horizontal, 13)

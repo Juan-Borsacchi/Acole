@@ -35,18 +35,25 @@ struct Services: View {
                                 .padding(.leading, 0)
                         }
                     }
-
-                    HStack {
+                    /*HStack {
                         Spacer()
-                        priceButton(text: "Serviços", price: viewModel.totalPrice, buttonText: "Confirmar Serviços", radius: 30, colorTextButton: .colorBackground, colorButton: .colorPrincipalTurquoise, widthFrame: 300, heightFrame: 50, back: .colorBackground, tela: Verification())
+                        priceButton(text: "Serviços", price: viewModel.totalPrice, buttonText: "Confirmar Serviços", radius: 30, colorTextButton: .colorBackground, colorButton: .colorPrincipalTurquoise, widthFrame: 300, heightFrame: 50, back: .clear, tela: Verification())
                         Spacer()
-                    }
+                    }*/
                     
                 }
                 .padding()
                 .padding(.top, 100)
                 .toolbarBackground(.hidden, for: .navigationBar)
                 .ignoresSafeArea(.container, edges: .top)
+                .ignoresSafeArea()
+                .safeAreaInset(edge: .bottom) {
+                    VStack{
+                        Spacer()
+                        priceButton(text: "Serviços", price: viewModel.totalPrice, buttonText: "Confirmar Serviços", radius: 30, colorTextButton: .colorBackground, colorButton: .colorPrincipalTurquoise, widthFrame: 300, heightFrame: 50, back: .clear, tela: Verification())
+                    }
+                    .ignoresSafeArea()
+                }
 
             }
             

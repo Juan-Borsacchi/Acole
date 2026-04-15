@@ -14,7 +14,7 @@ struct Cadastro: View {
     @State var textEmail: String = ""
 
     var body: some View {
-        NavigationStack{
+        //NavigationStack{
             ZStack {
                 Color.colorBackground.ignoresSafeArea()
                 
@@ -71,7 +71,7 @@ struct Cadastro: View {
             //Dois comandos para que o botão não desca o conteúdo
             
             
-        }
+        //}
     }
 }
 

@@ -14,7 +14,7 @@ struct LogIn: View {
     var titleSize: CGFloat = 36
     
     var body: some View {
-        NavigationStack{
+        //NavigationStack{
             ZStack {
                 Color.colorPrincipalBrown.ignoresSafeArea()
                 Image("Logo")
@@ -84,7 +84,7 @@ struct LogIn: View {
             .padding(.horizontal, 30)
             .navigationBarBackButtonHidden(true)
             
-        }
+        //}
     }
     
 }

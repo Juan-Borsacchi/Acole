@@ -16,7 +16,7 @@ struct Payment: View {
     @State private var irParaConfirmacao = false
     
     var body: some View {
-        NavigationStack {
+        //NavigationStack {
             ZStack {
                 Color.colorBackground.ignoresSafeArea()
                 
@@ -51,12 +51,10 @@ struct Payment: View {
             .fullScreenCover(isPresented: $irParaConfirmacao) {
                 Confirmation()
             }
-        }
+        //}
         .sheet(item: $viewModel.selectedMethod) { method in
             NavigationStack {
                 VStack(spacing: 20) {
-                    // Substituí o Capsule manual pelo Drag Indicator nativo do sistema
-                    
                     if method.tela == "Pix" {
                         Text("Pagamento via Pix")
                             .font(.title).bold()
@@ -88,9 +86,7 @@ struct Payment: View {
                                 .foregroundStyle(.colorContrastBrown)
 
                                 Button(action: {
-                                    // 1. Fecha a sheet primeiro para limpar a memória visual
                                     viewModel.selectedMethod = nil
-                                    // 2. Dispara a tela cheia
                                     irParaConfirmacao = true
                                 }) {
                                     Text("Confirmar Pagamento")

@@ -11,6 +11,7 @@ struct ScrollOptions: View {
     
     var titulo: String
     var subtitulo: String
+    var showSubtitle: Bool = false
     
     var body: some View {
         VStack (alignment: .leading){
@@ -22,15 +23,17 @@ struct ScrollOptions: View {
                     .foregroundStyle(.colorContrastBrown)
                     .padding(.leading, 20)
                 
-                HStack{
-                    Text(subtitulo)
+                if showSubtitle{
+                    HStack{
+                           Text(subtitulo)
+                       }
+                       .font(.system(size: 12, weight: .bold))
+                       .padding(.horizontal, 13)
+                       .frame(width: 75, height: 20)
+                       .foregroundColor(.colorPrincipalTurquoise)
+                       .background(.turquoisePastel)
+                       .cornerRadius(20)
                 }
-                .font(.system(size: 12, weight: .bold))
-                .padding(.horizontal, 13)
-                .frame(width: 75, height: 20)
-                .foregroundColor(.colorPrincipalTurquoise)
-                .background(.turquoisePastel)
-                .cornerRadius(20)
                 
             }
             ScrollView(.horizontal, showsIndicators: false){
@@ -46,5 +49,5 @@ struct ScrollOptions: View {
 }
 
 #Preview {
-    ScrollOptions(titulo: "Ofertas", subtitulo: "Quartos")
+    ScrollOptions(titulo: "Ofertas", subtitulo: "Quartos", showSubtitle: true)
 }

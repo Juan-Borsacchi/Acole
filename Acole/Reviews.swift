@@ -15,10 +15,12 @@ struct Reviews: View {
         HStack {
             HStack {
                 Image(systemName:"person.crop.circle.fill")
-                    .font(.system(size: 50))
-                    .foregroundStyle(Color(.systemGray6))
+                    .resizable()
+                    .frame(width: 51, height: 51)
+                    .foregroundStyle(.turquoisePastel)
                     .background(.colorPrincipalTurquoise)
                     .cornerRadius(50)
+
             }
             .padding(.leading, 20)
             

@@ -14,8 +14,7 @@ struct Verification: View {
                 Color.colorBackground.ignoresSafeArea()
                 
                 VStack(alignment: .leading, spacing: 15) {
-                    // Header já existente
-                    ProgressBar(progress: 0.33*2)
+                    ProgressBar(progress: 0.66)
                     
                     Text("Verifique os dados")
                         .font(.system(size: 28, weight: .bold))
@@ -23,25 +22,38 @@ struct Verification: View {
                     
                     ScrollView(showsIndicators: false) {
                         VStack(spacing: 25) {
-                            // BLOCO 1: O CARD DE INFORMAÇÕES
                             CardResumoHospedagem()
-                            
-                            // BLOCO 2: O RESUMO DE VALORES
                             SecaoResumoPedido()
                         }
-                        .padding(.bottom, 20)
                     }
                 }
-                .padding(.top, -16)
-                .padding()
+                .padding(.horizontal)
             }
-            .safeAreaInset(edge: .bottom) {
-                priceButton(text: "Serviços", price: 300,buttonText: "Entrar", radius: 30, colorTextButton: .colorBackground, colorButton: .colorPrincipalTurquoise, widthFrame: 300, heightFrame: 50, back: .colorBackground, tela: Payment())
+            // O safeAreaInset deve conter APENAS o componente
+            // Remova o VStack e o Spacer daqui
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                VStack{
+                    Spacer()
+                    priceButton(
+                        text: "Total",
+                        price: 300,
+                        buttonText: "Ir para Pagamento",
+                        radius: 30,
+                        colorTextButton: .colorBackground,
+                        colorButton: .colorPrincipalTurquoise,
+                        widthFrame: 300,
+                        heightFrame: 50,
+                        back: .clear,
+                        tela: Payment()
+                    )
+                }
+                .ignoresSafeArea()
             }
             .toolbarBackground(.hidden, for: .navigationBar)
         }
     }
 }
+
 
 #Preview {
     Verification()

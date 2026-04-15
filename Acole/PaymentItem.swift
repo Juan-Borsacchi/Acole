@@ -7,27 +7,27 @@ struct PaymentItem: View {
         HStack(spacing: 12) {
             Group {
                 if method.icon == "Pix" {
-                    Image(method.icon) // Procura nos Assets
+                    Image(method.icon)
                         .resizable()
                         .scaledToFit()
                 } else {
-                    Image(systemName: method.icon) // Procura no Sistema
+                    Image(systemName: method.icon)
                         .font(.system(size: 20))
                 }
             }
-            .foregroundColor(.black) // Ajuste para sua cor personalizada
+            .foregroundColor(.colorContrastBrown)
             .font(.system(size: 20))
             .frame(width: 30)
             
             Rectangle()
                 .frame(width: 0.5)
-                .foregroundColor(.gray.opacity(0.3))
-                .padding(.vertical, 8) // Aumentei o padding para o traço aparecer
+                .foregroundColor(.colorContrastBrown.opacity(0.3))
+                .padding(.vertical, 8)
             
             VStack(alignment: .leading, spacing: 2) {
                 Text(method.title)
                     .font(.system(size: 14, weight: .bold))
-                    .foregroundColor(.black) // Ajuste para sua cor personalizada
+                    .foregroundColor(.colorContrastBrown)
             }
             
             Spacer()

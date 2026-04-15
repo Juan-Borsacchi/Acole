@@ -10,7 +10,7 @@ import SwiftUI
 struct LogIn: View {
     
     @State var password: String = ""
-   // @State var text: String = ""
+    @State var text: String = ""
     var titleSize: CGFloat = 36
     
     var body: some View {
@@ -33,7 +33,7 @@ struct LogIn: View {
                         
                         
                         HStack {
-                            ItemTextBox(texto: TextBoxObject.textBoxPadrão[0])
+                            ItemTextBox(texto: TextBoxObject.textBoxPadrão[0], textUser: $text)
                         }
                         .padding(.top, 20)
                         
@@ -89,5 +89,5 @@ struct LogIn: View {
 }
 
 #Preview {
-    LogIn(password: "")
+    LogIn(password: "", text: "" )
 }

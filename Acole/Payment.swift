@@ -9,6 +9,10 @@ import SwiftUI
 
 struct Payment: View {
     @StateObject private var viewModel = PaymentViewModel()
+    @State var textNumberCard: String = ""
+    @State var textName: String = ""
+    @State var textDate: String = ""
+    @State var textCVC: String = ""
     
     var body: some View {
         // Envolvendo com NavigationStack para manter o mesmo recuo do topo da tela anterior
@@ -58,46 +62,49 @@ struct Payment: View {
                         .font(.title).bold()
                         .foregroundStyle(Color.colorPrincipalTurquoise)
                 } else if method.tela == "Cartao" {
-                    VStack{
-                        Spacer()
-                        Text("Dados do Cartão")
-                            .font(.title).bold()
-                            .foregroundStyle(Color.colorPrincipalTurquoise)
-                        Text("Insira os dados do titular do cartão")
-                            .font(.subheadline).opacity(0.5)
+                    NavigationStack {
                         VStack{
-                            ItemTextBox(texto: TextBoxObject.textBoxPadrão[6])
-                            ItemTextBox(texto: TextBoxObject.textBoxPadrão[7])
-                            HStack (spacing: 10){
-                                ItemTextBox(texto: TextBoxObject.textBoxPadrão[8])
-                                ItemTextBox(texto: TextBoxObject.textBoxPadrão[9])
-                            }
-                            //.padding(.bottom, -20)
+                            Spacer()
+                            Text("Dados do Cartão")
+                                .font(.title).bold()
+                                .foregroundStyle(Color.colorPrincipalTurquoise)
+                            Text("Insira os dados do titular do cartão")
+                                .font(.subheadline).opacity(0.5)
                             VStack{
-                                priceButton(text: "Total", price: 600,buttonText: "Confirmar Pagamento", radius: 30, colorTextButton: .colorBackground, colorButton: .colorPrincipalTurquoise, widthFrame: 300, heightFrame: 50, back: .clear , tela: Reserve())
+                                ItemTextBox(texto: TextBoxObject.textBoxPadrão[6], textUser: $textNumberCard)
+                                ItemTextBox(texto: TextBoxObject.textBoxPadrão[7], textUser: $textName)
+                                HStack (spacing: 10){
+                                    ItemTextBox(texto: TextBoxObject.textBoxPadrão[8], textUser: $textDate)
+                                    ItemTextBox(texto: TextBoxObject.textBoxPadrão[9],textUser: $textCVC)
+                                }
+                                //.padding(.bottom, -20)
+                                VStack{
+                                    priceButton(text: "Total", price: 600,buttonText: "Confirmar Pagamento", radius: 30, colorTextButton: .colorBackground, colorButton: .colorPrincipalTurquoise, widthFrame: 300, heightFrame: 50, back: .clear , tela: Confirmation())
+                                }
+                                //.padding(.bottom, -30)
+                                
                             }
-                            //.padding(.bottom, -30)
-                            
+                           
                         }
                         .padding()
                     }
                     .ignoresSafeArea()
-                } else {
-                    Text("Código do Boleto")
-                        .font(.title).bold()
-                        .foregroundStyle(Color.colorPrincipalTurquoise)
+                    } else {
+                        Text("Código do Boleto")
+                            .font(.title).bold()
+                            .foregroundStyle(Color.colorPrincipalTurquoise)
+                    }
+                    
+                    Spacer()
                 }
-                
-                Spacer()
+                    .frame(width: 402)
+                    .background(.colorBackground)
+                    .presentationDetents([.medium, .large])
+                    .presentationDragIndicator(.visible)
             }
-            .frame(width: 402)
-            .background(.colorBackground)
-            .presentationDetents([.medium, .large])
-            .presentationDragIndicator(.visible)
-        }
     }
 }
 
 #Preview {
-    Payment()
+    Payment(textNumberCard: "", textName: "", textDate: "", textCVC: "")
 }

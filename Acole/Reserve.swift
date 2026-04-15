@@ -35,8 +35,10 @@ struct Reserve: View {
                     
                     ScrollView(showsIndicators: false) {
                         VStack(spacing: 20) {
-                            ScrollOptions(titulo: "Ofertas", subtitulo: "Quartos")
-                            ScrollOptions(titulo: "Ofertas", subtitulo: "Quartos")
+                            ScrollOptions(titulo: "Ofertas", subtitulo: "Quartos", showSubtitle: true)
+                            ScrollOptions(titulo: "Quartos em Destaque", subtitulo: "Quartos", showSubtitle: false)
+                            ScrollOptions(titulo: "Reserva Imediata", subtitulo: "Período", showSubtitle: true)
+                            
                         }
                     }
                 }

@@ -65,11 +65,11 @@ struct filterButtons: View {
         ZStack(alignment: .top) {
             VStack(spacing: 0) {
                 HStack(spacing: 0) {
-                    // ATUALIZADO: Título agora usa a variável dinâmica textoPeriodo
+                    //Título  usa a variável dinâmica textoPeriodo
                     BotaoAba(titulo: textoPeriodo, tipo: .periodo, abaAtiva: abaAtiva) { alternarAba(.periodo) }
                     
                     divisor
-                    BotaoAba(titulo: tituloHospedes, // Usa a lógica condicional acima
+                    BotaoAba(titulo: tituloHospedes, // Usa a lógica condicional de cima
                              tipo: .hospedes,
                              abaAtiva: abaAtiva
                     ) {
@@ -87,7 +87,7 @@ struct filterButtons: View {
                     topTrailingRadius: cantos.sd
                 ))
                 
-                // --- CONTEÚDO ---
+                // conteudo
                 if abaAtiva != .inativo {
                     VStack {
                         switch abaAtiva {
@@ -148,7 +148,6 @@ struct BotaoAba: View {
                 .foregroundColor(estaAtiva ? .colorContrastBrown : .white)
                 .frame(maxWidth: .infinity)
                 .frame(height: 60)
-            // --- LOGICA CORRIGIDA AQUI ---
                 .background(
                     estaAtiva ? Color.color : (menuAberto ? Color.offHeader : Color.clear)
                 )
@@ -157,9 +156,8 @@ struct BotaoAba: View {
     }
 }
 
-// --- VIEWS DE CONTEÚDO ---
+// Views de conteudo
 struct ConteudoPeriodo: View {
-    // CORREÇÃO CRÍTICA: Removido o @State local. Agora usa apenas o @Binding.
     @Binding var datasSelecionadas: Set<DateComponents>
     let dateRange: PartialRangeFrom<Date> = Calendar.current.startOfDay(for: Date())...
     
@@ -188,8 +186,8 @@ struct ConteudoPeriodo: View {
         let datasNovas = novo.compactMap { calendar.date(from: $0) }.sorted()
         let datasAntigas = antigo.compactMap { calendar.date(from: $0) }.sorted()
         
-        // LÓGICA: Se o usuário clicou em algo novo após já ter um intervalo completo,
-        // nós limpamos tudo e deixamos apenas o novo clique (Reset para nova reserva)
+        // Se o usuário clicou em algo novo após já ter um intervalo completo,
+        // limpamos tudo e deixamos apenas o novo clique (Reset para nova reserva)
         if datasAntigas.count > 2 && datasNovas.count > datasAntigas.count {
             if let ultimoClique = datasNovas.first(where: { !datasAntigas.contains($0) }) {
                 let novoComponente = calendar.dateComponents([.calendar, .era, .year, .month, .day], from: ultimoClique)
@@ -303,14 +301,14 @@ struct ConteudoDestino: View {
     @Binding var abaAtiva: AbaReserva
     @State private var textoBusca = ""
     
-    // 1. Os dados fixos devem estar aqui dentro
+    
     let todasRegioes = [
         /*Regiao(nome: "Santo Amaro", cidade: "São Paulo", nomeImagem: "santo_amaro"),
         Regiao(nome: "Pinheiros", cidade: "São Paulo", nomeImagem: "pinheiros"),*/
         Regiao(nome: "Brooklin", cidade: "São Paulo", nomeImagem: "brooklin")
     ]
     
-    // 2. A variável 'filtrados' PRECISA estar aqui para o ForEach encontrar
+   
     var filtrados: [Regiao] {
         if textoBusca.isEmpty {
             return todasRegioes
@@ -375,7 +373,6 @@ struct ConteudoDestino: View {
                 }
                 .padding(.horizontal)
             }
-            // 3. Limite de altura para não bugar o resto da tela
             .frame(maxHeight: 350)
         }
     }

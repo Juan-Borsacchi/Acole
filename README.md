@@ -1,76 +1,46 @@
-Acole 🏨
-O Acole é uma aplicação iOS desenvolvida em SwiftUI focada na experiência de reserva de quartos de hotel. O projeto destaca-se por uma interface intuitiva, sistema de filtros dinâmicos e um fluxo de checkout moderno.
+# Acole 🏨
 
-🚀 Funcionalidades
-Exploração de Hotéis: Visualização de ofertas e quartos em destaque através de listas horizontais e verticais.
+O **Acole** é uma aplicação iOS desenvolvida em SwiftUI focada na experiência de reserva de quartos de hotel. O projeto destaca-se por uma interface intuitiva, sistema de filtros dinâmicos e um fluxo de checkout moderno e fluido.
 
-Filtros Inteligentes:
+## 🚀 Funcionalidades Principal
 
-Seleção de destino com filtragem em tempo real.
+- **Exploração Dinâmica:** Visualização de hotéis e quartos através de listas inteligentes que reagem aos filtros aplicados.
+- **Filtros Avançados (Sistema de Abas):**
+  - **Período:** Seleção de datas com formatação inteligente (mostra o ano apenas em estadias que cruzam a virada de ano).
+  - **Hóspedes:** Controle de contagem de adultos e crianças com ativação sob demanda.
+  - **Destino:** Filtragem de hotéis baseada na localização selecionada.
+- **Detalhes da Reserva (`ReserveInfos`):** Informações completas sobre o quarto, serviços incluídos (Wi-Fi, Pequeno-almoço, etc.) e avaliações reais de utilizadores.
+- **Fluxo de Pagamento Integrado:**
+  - Interface via *Sheets* interativas para inserção de dados.
+  - Suporte visual para Cartão de Crédito, Pix e Boleto.
+  - Finalização com `fullScreenCover` para uma experiência de confirmação limpa.
 
-Controle de hóspedes (adultos e crianças) com ativação dinâmica.
+## 🛠️ Tecnologias e Conceitos Utilizados
 
-Seleção de período (datas) com formatação inteligente (exibe o ano apenas em transições de ano).
+- **Framework:** SwiftUI.
+- **Navegação:** `NavigationStack` com hierarquia estável para evitar resets de scroll.
+- **Gestão de Estado:** `@State`, `@Binding` e `@StateObject` para sincronização de dados entre a tela principal e os filtros.
+- **UI Components:** - `MultiDatePicker` para seleção de intervalos.
+  - `ZStack` e `zIndex` para sobreposição de menus de filtro sem mover o conteúdo de fundo.
+  - `safeAreaInset` para botões de ação fixos no rodapé.
 
-Detalhes da Reserva: Tela detalhada com informações sobre a acomodação, serviços inclusos e avaliações de utilizadores.
+## 📱 Estrutura do Projeto
 
-Fluxo de Pagamento:
+- `Reserve.swift`: O motor da aplicação, gere a lista de hotéis e o estado global dos filtros.
+- `filterbuttons.swift`: Componente de lógica complexa que controla a expansão e os inputs dos filtros.
+- `roomsOptions.swift`: O card clicável de cada quarto, utilizando `NavigationLink` para entrar nos detalhes.
+- `ReserveInfos.swift`: Tela de detalhes que herda a pilha de navegação para um fluxo contínuo.
+- `Payment.swift`: Central de checkout com lógica de apresentação modal.
 
-Seleção de métodos (Cartão, Pix, Boleto).
+## 🎨 Design
 
-Interface de inserção de dados de cartão via Sheets interativas.
+A aplicação segue uma paleta de cores sóbria e moderna:
+- **Principal:** Turquesa (`colorPrincipalTurquoise`)
+- **Contraste:** Castanho (`colorContrastBrown`)
+- **Fundo:** Off-white (`colorBackground`)
 
-Finalização em tela cheia (Full Screen Cover) para confirmação de sucesso.
+## ⚙️ Como Instalar e Rodar
 
-🛠️ Tecnologias Utilizadas
-SwiftUI: Framework principal para construção da interface declarativa.
-
-NavigationStack: Gestão de rotas e pilha de navegação nativa.
-
-@State / @Binding / @StateObject: Gestão de estados e fluxo de dados entre componentes.
-
-MultiDatePicker: Implementação de seleção de intervalos de datas.
-
-📱 Demonstração da Estrutura
-O projeto está organizado em componentes reutilizáveis:
-
-Reserve.swift: Tela principal de busca e resultados.
-
-filterButtons.swift: Componente complexo que gere os estados de filtro no topo da aplicação.
-
-roomsOptions.swift: Cards de visualização individual dos quartos com navegação integrada.
-
-ReserveInfos.swift: Detalhes técnicos e descritivos do quarto selecionado.
-
-Payment.swift: Gestão do checkout e integração de formulários de pagamento.
-
-🎨 Interface e Design
-A aplicação utiliza uma paleta de cores personalizada:
-
-Principal: Turquoise (colorPrincipalTurquoise)
-
-Fundo: Off White / Background (colorBackground)
-
-Contraste: Brown (colorContrastBrown)
-
-⚙️ Como Executar
-Certifica-te de ter o Xcode 15+ instalado.
-
-Clona o repositório:
-
-Bash
-git clone https://github.com/teu-utilizador/acole.git
-Abre o ficheiro Acole.xcodeproj.
-
-Seleciona um simulador (ex: iPhone 15) e pressiona Cmd + R.
-
-✍️ Autores
-Projeto desenvolvido por:
-
-Juan Gabriel Borsacchi Marques - Desenvolvimento e Lógica de Filtros
-
-Maria Clara Fernandes Bessa - Design de UI e Telas de Informação
-
-Notas de Desenvolvimento
-
-Este README reflete o estado atual da aplicação, incluindo as correções de estabilidade de navegação e lógica de estados persistentes nos botões de filtro.
+1. Clona o repositório:
+   ```bash
+   git clone [https://github.com/teu-utilizador/acole.git](https://github.com/teu-utilizador/acole.git)

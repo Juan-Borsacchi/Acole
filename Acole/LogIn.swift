@@ -82,6 +82,7 @@ struct LogIn: View {
             
             //Fundo mais de trás
             .padding(.horizontal, 30)
+            .navigationBarBackButtonHidden(true)
             
         }
     }

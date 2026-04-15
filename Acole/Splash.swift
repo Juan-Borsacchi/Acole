@@ -32,7 +32,7 @@ struct Splash: View {
                 
                 VStack (alignment: .center){
                     Spacer()
-                    Image("Logo")
+                    Image("LogoName")
                         .imageScale(.medium)
                         .scaleEffect(0.6)
                         .foregroundStyle(.colorOffWhite)

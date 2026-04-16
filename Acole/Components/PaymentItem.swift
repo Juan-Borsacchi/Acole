@@ -41,7 +41,6 @@ struct PaymentItem: View {
 }
 
 #Preview {
-    // Aqui você precisa instanciar o PaymentModel
     /*PaymentItem(icon: "creditcard", title: "Cartão de Crédito")
      .padding()
      .background(Color.gray.opacity(0.1))*/
